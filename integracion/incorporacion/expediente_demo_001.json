@@ -1,0 +1,47 @@
+{
+  "expedienteId": "EXP_DEMO_001",
+  "f01": {
+    "ref": "F01_DEMO_001",
+    "respuestas": {
+      "ofertaFlujo": "Ejercicio de incorporación para una oficina hija ficticia.",
+      "procesoProblema": "La revisión interna de solicitudes simuladas requiere una ficha común.",
+      "volumenAproximado": 12,
+      "catalogoPreciosCondiciones": {
+        "ref": "CON_DEMO_001_CATALOGO",
+        "precios": "POR_VALIDAR",
+        "condiciones": "POR_VALIDAR"
+      },
+      "canalHerramientas": "Captura manual ficticia en una ficha local.",
+      "usuarioAprobador": { "usuarioId": "PERSONA_DEMO_001_USUARIO", "aprobadorId": "PERSONA_DEMO_001_REVISOR" },
+      "restricciones": "Presupuesto cero y sin intercambio de datos reales.",
+      "resultadoMetrica": "Contar los campos faltantes de cada ejemplo ficticio."
+    },
+    "propuestaLocal": "CONDICIONADO",
+    "revisionHumanaSimulada": { "resultado": "APTO", "revisorId": "PERSONA_DEMO_001_REVISOR" }
+  },
+  "f02": {
+    "ref": "F02_DEMO_001",
+    "duenoId": "DUENO_DEMO_001",
+    "titularId": "PERSONA_DEMO_001_TITULAR",
+    "sustitutoId": "PERSONA_DEMO_001_SUSTITUTO",
+    "idioma": "es-MX",
+    "zonaHoraria": "America/Mexico_City",
+    "identidad": "Oficina hija 001 ficticia",
+    "tono": "Claro y formal",
+    "canalPrevisto": "Ficha local para revisión offline",
+    "restricciones": "Propuesta interna sin envío ni acceso externo.",
+    "fuentes": [
+      {
+        "tipo": "CATALOGO",
+        "ref": "CON_DEMO_001_CATALOGO",
+        "version": "v1",
+        "duenoId": "DUENO_DEMO_001",
+        "aprobadorId": "PERSONA_DEMO_001_REVISOR",
+        "estado": "POR_VALIDAR"
+      }
+    ],
+    "ejemploFicticio": "Una solicitud de muestra carece de métrica y queda en revisión."
+  },
+  "f03": { "ref": "F03_DEMO_001" },
+  "f04": { "ref": "F04_DEMO_001", "matrizAutoridadRef": "AUTORIDAD_DEMO_001" }
+}

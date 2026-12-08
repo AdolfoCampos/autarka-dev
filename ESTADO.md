@@ -1,4 +1,13 @@
 # Prioridad vigente F1 — DEC-AUTARKA-MATRIZ-PILOTO-20261207
+**Única tarea activa: TAREA_007.md.** Prevalece sobre todos los estados históricos siguientes.
+- TAREA 005: INTEGRADA / PROBADA OFFLINE, 14/14 PASS, NO INSTALAR.
+- TAREA 006: INTEGRADA / PROBADA OFFLINE, NO INSTALAR. 9 DEV reproducidas + 3 F1, 12/12 finales Node 22.16.0. Traspaso F01–F04 reutiliza plantilla; EXP_DEMO_001 CANDIDATO_OFFLINE, hija PENDIENTE, 7 faltantes, exención $0 PROPUESTA. Revisor simulado coincide con aprobador declarado; Mafer solo se referencia para fixture 001, no para otras hijas. Huella de ficha no persistente ni autenticada. No repetir suites 005/006.
+- TAREA 007: ACTIVA — composición de recorrido integral local y F05/F06 simulados con evidencia; F07 pendiente. TAREA 004 DIFERIDA, no repetir ni mezclar. La 007 no concede autorización para instalación real.
+- Un núcleo, Mafer r03 bajo C00, F1 integra; CENTRAL custodia memoria y maestros. No duplicar CRM/cotizador ni cambiar contratos compartidos. R3/R4-A cerrados, fixture 230 solo regresión histórica. Finca congelada. $0.
+- DEV local Node estándar, consultar Brain/Skills pertinentes, sin red/Drive/API/WhatsApp/datos reales/push/instalaciones/gastos/permisos. No abrir otra tarea hasta revisión F1.
+---
+## Historial conservado (no usar para seleccionar tarea activa)
+# Prioridad vigente F1 — DEC-AUTARKA-MATRIZ-PILOTO-20261207
 **Única tarea activa: TAREA_006.md.** Prevalece sobre todos los estados históricos siguientes.
 - TAREA 005: INTEGRADA / PROBADA OFFLINE, NO INSTALAR. DEV-01 10 PASS reportados y reproducidos; F1 14/14 finales (4 nuevos), Node 22.16.0. Compilador común en integracion/plantilla/compilar.cjs, dos perfiles ficticios; ambas oficinas PENDIENTE por referencias de negocio. PREPARADO_OFFLINE solo significa configuración descriptiva, no autorización, instalación, autenticación ni completitud comercial. Evidencia original y revisión custodiadas por F1. No repetir suite 005.
 - TAREA 006: ACTIVA — traspaso A03 a la plantilla existente. TAREA 007 EN COLA; no ejecutar hasta mandato F1. TAREA 004 DIFERIDA, no repetir ni mezclar.

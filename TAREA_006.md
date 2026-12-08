@@ -1,3 +1,8 @@
+# Cierre F1 — TAREA 006 integrada / probada offline, NO INSTALAR
+12/12 PASS final (9 DEV reproducidas + 3 nuevas F1). Ver integracion/incorporacion/LEEME_F1.md. TAREA 007 activa. No repetir suite.
+
+---
+## Encargo histórico
 # TAREA 006 — Traspaso de incorporación A03 (ACTIVA)
 
 Responsable DEV-01, integrador F1. F1 revisó e integró TAREA 005; activa este encargo. No repetir su suite. Local Node estándar; AGENTS.md y Skills; consultar Brain. No Drive, datos reales, red, instalación, permisos, push, cambios de memoria ni núcleo.
