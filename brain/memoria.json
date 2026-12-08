@@ -202,6 +202,34 @@
       ],
       "texto": "DEV-01 entregó TAREA 003 en commit 82ce67b: consulta Brain antes de programar reportada, dos Skills locales descubiertas por metadatos, 13 PASS y dos omitidas EPERM en Windows. CENTRAL cotejó 4/4 blobs de código y Skills y ejecutó la suite exacta en Linux Node 22.16.0: 15 PASS, 0 FAIL, 0 omitidas. No acredita junctions Windows ni aislamiento frente a cambios concurrentes. F1 revisa incorporación; main y núcleo intactos.",
       "fuente": "GitHub 82ce67baf551fe70487d4e39f926ce3f4a409341; prueba offline CENTRAL, 07/12/2026"
+    },
+    {
+      "id": "PIL-001",
+      "estado": "VIGENTE",
+      "tema": "Prioridad matriz Autarka y piloto MiAnuario",
+      "etiquetas": [
+        "piloto",
+        "matriz",
+        "autarka",
+        "mianuario",
+        "plantilla",
+        "incorporacion"
+      ],
+      "texto": "Prioridad ratificada: terminar matriz mínima y entregar oficina hija mediante entrevista, propuesta, excepción EXENTO_PILOTO sin pago simulado, configuración, pruebas y aceptación. Reusar A03 y núcleo F1. Desarrollar offline primero; condiciones, canal, datos reales, instalación y permisos requieren liberación específica. No alterar cola F1 ni habilitar operaciones por esta memoria.",
+      "fuente": "DEC-AUTARKA-MATRIZ-PILOTO-20261207; https://drive.google.com/file/d/1_w4JtanBezVdy8fYlPCipgupQE7O1m9m/view"
+    },
+    {
+      "id": "F1-002",
+      "estado": "VERIFICADO",
+      "tema": "Composición candidata del puente comercial",
+      "etiquetas": [
+        "puente",
+        "observador",
+        "catalogo",
+        "recorrido"
+      ],
+      "texto": "F1 r0.51 reporta composición Brain, catálogo, observador y puente original: 14/14 pruebas nuevas OFFLINE_MOCK, seis eventos, cero llamadas API reales y escrituras posfixture. CENTRAL confirmó commit d94558a, no reejecutó suite. TAREA 004 activa, 005 en cola; F1 coordina. No instalar ni acreditar operación real.",
+      "fuente": "F1 r0.51, 07/12/2026; https://github.com/AdolfoCampos/autarka-dev/commit/d94558ac8a0b3ebec6410ef5ff3b2c7e03e29f6f"
     }
   ]
 }
