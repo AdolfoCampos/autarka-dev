@@ -1,3 +1,10 @@
+# Prioridad vigente F1 V5 — r0.57 / DEC-AUTARKA-MATRIZ-PILOTO-20261207
+**Ninguna misión DEV activa.** Adaptador comercial privado AUTARKA probado en VM (5/5 grupos nuevos PASS); no instalar.
+- F1 corrigió exclusivamente la referencia descriptiva de Comercial matriz a ESP_DEMO_COMERCIAL_AUTARKA (POR_VALIDAR C00); Mafer r03 sólo hija piloto. Compilador, traspaso A03, núcleo, frontera 008 y contratos intactos. Cotejo focalizado de configuración y traspaso 001: 7 faltantes, no autorización.
+- Adaptador privado F1 reutiliza funciones R1/R2 de captura, F3, F6 y solicitud de revisión; fixture AUTARKA_R1 de dos implementaciones sintéticas, no piloto MiAnuario ni entrada libre. 9 etapas, 11 checks de auditoría, OPP-000001, TAR-000002 pendiente, APR-000001 pendiente, subtotal ficticio 200000 centavos, total null; cálculo alternativo 300000 centavos, 0 escrituras adicionales. 547/38 escrituras mock de celdas/propiedades en ciclo, sólo memoria. STOP perfil ajeno, identidad alterada, entrada no válida y fallo parcial sin reintento. Sin API ni IA conectada, CRM real, instalación, envío o permisos. No repetir suites históricas. No publicar base privada.
+- Próximo hito: destino LAB nuevo/aislado por confirmar, candidato GAS exacto, F4, C00 y aprobación agrupada A; N01 original/API pendientes. Puertas B/C separadas, R4-B/I08-C bloqueados. Finca congelada, main intacta, $0. No abrir nueva tarea DEV ni modificar maestros/Brain.
+---
+## Historial conservado (no usar para seleccionar tarea activa)
 # Prioridad vigente F1 V5 — DEC-AUTARKA-MATRIZ-PILOTO-20261207
 **Ninguna tarea DEV activa. TAREA 008 cerrada por F1; esperar mandato explícito.**
 - ZIP DEV original: https://drive.google.com/file/d/1PzBhLJLey6NLBRI6up4U9i95JBVm6RA1/view SHA256 2eecf5c782aba33c2044eacebbd41692558d0e1328d1e2cb478ad603365cc24d. CRC OK. Diff aplicado a blob b0719273a932bed9ba4d69429a6956eb9fcf66aa reproduce los dos archivos exactos. Normalización LF por F1 en recorrido (sin cambio semántico).

@@ -13,7 +13,7 @@
   "puestosEspecialidad": [
     { "rol": "Recepción", "referencias": ["ESP_DEMO_RECEPCION"] },
     { "rol": "Dirección", "referencias": ["ESP_DEMO_DIRECCION"] },
-    { "rol": "Comercial", "referencias": ["MAFER_R03"] }
+    { "rol": "Comercial", "referencias": ["ESP_DEMO_COMERCIAL_AUTARKA"] }
   ],
   "conocimiento": {
     "datosClienteId": "DATOS_DEMO_MATRIZ",
