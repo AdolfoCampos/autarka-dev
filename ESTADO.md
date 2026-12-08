@@ -1,3 +1,10 @@
+# Prioridad vigente F1 V5 — r0.58 / pausa infraestructura
+**Ninguna misión DEV activa. Sheets Autarka e instalación APLAZADOS por propietario (08/12/2026).** CENTRAL evalúa CRM en infraestructura familiar; sin acceso, identificación, autorización, migración ni reprogramación núcleo. Conservar r0.57 como respaldo intacto, NO INSTALAR.
+- F1 auditó fuentes exactas r0.57: Brain, catálogo DEV, plantilla y traspaso A03 independientes de Sheets; F6 cálculo sobre datos y store parcial, F3/F7 reglas y mapeo reutilizables con contexto acoplado. Captura/bitácora, identidad, locks, persistencia y UI GAS requieren equivalencia; no presumir adaptador trivial.
+- Nuevo coordinador previo a F05 en custodia privada F1: 7/7 PASS Node 22.16.0, usa ficha existente EXP_DEMO_001 y traspaso, deriva faltantes/revisión, seis descriptores no invocables, cero CRM/API/envío/instalación. Ficha sintética, sin IA ni permisos reales; C00/A03/F7 validan competencias y F4 controles. No repetir suites cerradas ni compartir base privada.
+- Continuar capacidades independientes. Evaluación CENTRAL de CRM y autorización explícita antes de acceso o modificación; puertas A/B/C NO AUTORIZADAS. N01 original/API pendientes, Finca congelada, $0. No modificar main, Brain, núcleo, contratos ni maestros.
+---
+## Historial conservado (no usar para seleccionar tarea activa)
 # Prioridad vigente F1 V5 — r0.57 / DEC-AUTARKA-MATRIZ-PILOTO-20261207
 **Ninguna misión DEV activa.** Adaptador comercial privado AUTARKA probado en VM (5/5 grupos nuevos PASS); no instalar.
 - F1 corrigió exclusivamente la referencia descriptiva de Comercial matriz a ESP_DEMO_COMERCIAL_AUTARKA (POR_VALIDAR C00); Mafer r03 sólo hija piloto. Compilador, traspaso A03, núcleo, frontera 008 y contratos intactos. Cotejo focalizado de configuración y traspaso 001: 7 faltantes, no autorización.
