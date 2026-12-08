@@ -1,0 +1,254 @@
+diff --git a/.agents/skills/consulta-memoria/SKILL.md b/.agents/skills/consulta-memoria/SKILL.md
+new file mode 100644
+index 0000000..7c71a0a
+--- /dev/null
++++ b/.agents/skills/consulta-memoria/SKILL.md
+@@ -0,0 +1,10 @@
++---
++name: consulta-memoria
++description: Consulta Autarka Brain con términos de la tarea y registra fuentes, estados y propuestas de aprendizaje.
++---
++
++Lee la tarea activa y elige términos concretos de su objetivo. Desde el espacio autorizado ejecuta `node brain/consultar.cjs "términos de la tarea"` con una consulta de hasta 240 caracteres. Usa los resultados pertinentes sin cargar toda la memoria. Si la consulta no devuelve coincidencias, regístralo.
++
++Anota la consulta, los IDs, el estado, la fuente y cómo influyó cada registro en el trabajo. Usa `VERIFICADO` como evidencia del alcance que documenta su fuente. Trata `PROPUESTA` y `PENDIENTE` como contexto. La autorización procede del mandato vigente. Si surge una contradicción o tienes dudas sobre la vigencia de un registro, consulta a CENTRAL.
++
++Propón un aprendizaje únicamente si tienes evidencia nueva. Describe el hallazgo, su fuente y sus límites en el reporte para que CENTRAL lo valide. Mantén la memoria en modo de lectura.
+diff --git a/skills/catalogo.cjs b/skills/catalogo.cjs
+new file mode 100644
+index 0000000..c0459cc
+--- /dev/null
++++ b/skills/catalogo.cjs
+@@ -0,0 +1,80 @@
++'use strict';
++
++const fs = require('node:fs');
++const path = require('node:path');
++
++const espacio = path.resolve(__dirname, '..');
++
++function esDirectorio(ruta) {
++  return fs.lstatSync(ruta, { throwIfNoEntry: false })?.isDirectory() === true;
++}
++
++function leerMetadatos(contenido, ruta) {
++  const cabecera = /^\uFEFF?---[ \t]*\r?\n([\s\S]*?)^---[ \t]*(?=\r?$)/m;
++  const bloque = cabecera.exec(contenido);
++  const metadatos = {};
++  const invalido = () => new Error(`Metadatos inválidos en ${ruta}`);
++
++  if (!bloque || bloque.index !== 0) throw invalido();
++  for (const linea of bloque[1].split(/\r?\n/)) {
++    if (linea.trim() === '') continue;
++    const campo = /^(name|description):[ \t]+(.+)$/.exec(linea);
++    if (!campo) throw invalido();
++
++    const [, clave, valor] = campo;
++    if (Object.hasOwn(metadatos, clave)) throw invalido();
++    const texto = valor.trim();
++    if (texto.startsWith('"')) {
++      try {
++        metadatos[clave] = JSON.parse(texto);
++      } catch {
++        throw invalido();
++      }
++    } else if (/^'(?:[^']|'')*'$/.test(texto)) {
++      metadatos[clave] = texto.slice(1, -1).replaceAll("''", "'");
++    } else {
++      if (/^[\[\]{}>,|*&!#@`%"']|^[-?:](?:\s|$)|:\s|\s#/.test(texto)) throw invalido();
++      metadatos[clave] = texto;
++    }
++    if (!metadatos[clave].trim() || /[\x00-\x1f\x7f]/.test(metadatos[clave])) throw invalido();
++  }
++  if (!metadatos.name || !metadatos.description) throw invalido();
++  return metadatos;
++}
++
++function catalogar(raiz = espacio) {
++  const relativa = path.relative(espacio, path.resolve(raiz));
++  const partes = relativa ? relativa.split(path.sep) : [];
++  if (path.isAbsolute(relativa) || partes[0] === '..') throw new Error('Raíz fuera del espacio autorizado');
++
++  let directorio = espacio;
++  for (const parte of [...partes, '.agents', 'skills']) {
++    directorio = path.join(directorio, parte);
++    if (!esDirectorio(directorio)) return [];
++  }
++
++  const descriptores = new Map();
++  for (const entrada of fs.readdirSync(directorio).sort()) {
++    const carpeta = path.join(directorio, entrada);
++    if (!esDirectorio(carpeta)) continue;
++
++    const archivo = path.join(carpeta, 'SKILL.md');
++    if (!fs.lstatSync(archivo, { throwIfNoEntry: false })?.isFile()) continue;
++    const ruta = `.agents/skills/${entrada}/SKILL.md`;
++    const { name, description } = leerMetadatos(fs.readFileSync(archivo, 'utf8'), ruta);
++    if (descriptores.has(name)) throw new Error(`Skill duplicada: ${JSON.stringify(name)} en ${ruta}`);
++    descriptores.set(name, { name, description, ruta });
++  }
++  return [...descriptores.keys()].sort().map((name) => descriptores.get(name));
++}
++
++if (require.main === module) {
++  try {
++    process.stdout.write(`${JSON.stringify(catalogar(), null, 2)}\n`);
++  } catch (error) {
++    process.stderr.write(`${error.message}\n`);
++    process.exitCode = 1;
++  }
++}
++
++module.exports = { catalogar };
+diff --git a/skills/pruebas_catalogo.cjs b/skills/pruebas_catalogo.cjs
+new file mode 100644
+index 0000000..5171a85
+--- /dev/null
++++ b/skills/pruebas_catalogo.cjs
+@@ -0,0 +1,131 @@
++'use strict';
++
++const assert = require('node:assert/strict');
++const fs = require('node:fs');
++const path = require('node:path');
++const { test } = require('node:test');
++const { catalogar } = require('./catalogo.cjs');
++
++const espacio = path.resolve(__dirname, '..');
++const cuerpo = 'Instrucción ficticia que debe quedar fuera del catálogo.';
++
++function ficha(nombre, descripcion = 'Descripción ficticia.') {
++  return `---\nname: ${nombre}\ndescription: ${descripcion}\n---\n${cuerpo}\n`;
++}
++
++function fixture(t) {
++  const raiz = fs.mkdtempSync(path.join(__dirname, 'fixture-catalogo-'));
++  const limpiar = [() => fs.rmdirSync(raiz)];
++  t.after(() => {
++    for (const retirar of limpiar.reverse()) retirar();
++  });
++
++  function directorio(ruta) {
++    fs.mkdirSync(ruta);
++    limpiar.push(() => fs.rmdirSync(ruta));
++    return ruta;
++  }
++
++  function archivo(ruta, contenido) {
++    fs.writeFileSync(ruta, contenido, { flag: 'wx' });
++    limpiar.push(() => fs.unlinkSync(ruta));
++    return ruta;
++  }
++
++  const skills = directorio(path.join(directorio(path.join(raiz, '.agents')), 'skills'));
++
++  function skill(carpeta, contenido) {
++    archivo(path.join(directorio(path.join(skills, carpeta)), 'SKILL.md'), contenido);
++  }
++
++  function enlace(destino, ruta, tipo) {
++    try {
++      fs.symlinkSync(destino, ruta, tipo);
++    } catch (error) {
++      if (!['EPERM', 'EACCES', 'ENOTSUP', 'ENOSYS'].includes(error.code)) throw error;
++      t.skip(`Enlace ${tipo} no probado: ${error.code}`);
++      return false;
++    }
++    limpiar.push(() => fs.unlinkSync(ruta));
++    return true;
++  }
++
++  return { raiz, skills, directorio, archivo, skill, enlace };
++}
++
++test('descubre las dos Skills del proyecto con descriptores y rutas relativas', () => {
++  const catalogo = catalogar();
++  for (const nombre of ['consulta-memoria', 'entrega-segura']) {
++    const descriptor = catalogo.find(({ name }) => name === nombre);
++    assert.ok(descriptor, nombre);
++    assert.deepEqual(Object.keys(descriptor), ['name', 'description', 'ruta']);
++    assert.ok(descriptor.description.trim());
++    assert.equal(descriptor.ruta, `.agents/skills/${nombre}/SKILL.md`);
++  }
++});
++
++test('descubre nuevas Skills directas, ordena por nombre y omite el cuerpo', (t) => {
++  const { raiz, skills, directorio, archivo, skill } = fixture(t);
++  skill('a-carpeta', ficha('z-ficticia'));
++  skill('z-carpeta', `\uFEFF${ficha('a-nueva', '"Ficticia: nueva."').replaceAll('\n', '\r\n')}`);
++  const contenedor = directorio(path.join(skills, 'sin-skill'));
++  archivo(path.join(directorio(path.join(contenedor, 'anidada')), 'SKILL.md'), ficha('anidada'));
++  archivo(path.join(skills, 'SKILL.md'), ficha('directa-sin-carpeta'));
++
++  const esperado = [
++    { name: 'a-nueva', description: 'Ficticia: nueva.', ruta: '.agents/skills/z-carpeta/SKILL.md' },
++    { name: 'z-ficticia', description: 'Descripción ficticia.', ruta: '.agents/skills/a-carpeta/SKILL.md' },
++  ];
++  assert.deepEqual(catalogar(raiz), esperado);
++  assert.deepEqual(catalogar(raiz), esperado);
++  assert.ok(!JSON.stringify(catalogar(raiz)).includes(cuerpo));
++});
++
++test('rechaza frontmatter inválido', async (t) => {
++  const casos = {
++    'cabecera ausente': `# Cuerpo\n${ficha('ficticia')}`,
++    'cabecera sin cierre': '---\nname: ficticia\ndescription: Descripción',
++    'descripción ausente': '---\nname: ficticia\n---\n',
++    'nombre vacío': ficha('""'),
++    'clave repetida': ficha('ficticia\nname: repetida'),
++    'clave desconocida': ficha('ficticia\notro: extra'),
++    'valor estructurado': ficha('ficticia', '[uno, dos]'),
++    'valor multilínea': ficha('ficticia', '|\n  descripción'),
++  };
++  for (const [nombre, contenido] of Object.entries(casos)) {
++    await t.test(nombre, (subprueba) => {
++      const { raiz, skill } = fixture(subprueba);
++      skill('invalida', contenido);
++      assert.throws(() => catalogar(raiz), /Metadatos inválidos en \.agents\/skills\/invalida\/SKILL\.md/);
++    });
++  }
++});
++
++test('rechaza nombres de Skill duplicados entre carpetas', (t) => {
++  const { raiz, skill } = fixture(t);
++  skill('primera', ficha('duplicada'));
++  skill('segunda', ficha("'duplicada'"));
++  assert.throws(() => catalogar(raiz), /Skill duplicada: "duplicada"/);
++});
++
++test('excluye un enlace de directorio hacia fuera de la raíz de Skills', (t) => {
++  const { raiz, skills, directorio, archivo, skill, enlace } = fixture(t);
++  skill('local', ficha('local'));
++  const exterior = directorio(path.join(raiz, 'externa'));
++  archivo(path.join(exterior, 'SKILL.md'), ficha('externa'));
++  const tipo = process.platform === 'win32' ? 'junction' : 'dir';
++  if (!enlace(exterior, path.join(skills, 'enlace'), tipo)) return;
++  assert.deepEqual(catalogar(raiz).map(({ name }) => name), ['local']);
++});
++
++test('excluye un SKILL.md enlazado hacia fuera de la raíz de Skills', (t) => {
++  const { raiz, skills, directorio, archivo, enlace } = fixture(t);
++  const exterior = archivo(path.join(raiz, 'externa.md'), ficha('externa'));
++  const carpeta = directorio(path.join(skills, 'enlazada'));
++  if (!enlace(exterior, path.join(carpeta, 'SKILL.md'), 'file')) return;
++  assert.deepEqual(catalogar(raiz), []);
++});
++
++test('rechaza una raíz fuera del espacio autorizado', () => {
++  assert.throws(() => catalogar(path.resolve(espacio, '..')), /Raíz fuera del espacio autorizado/);
++});
+diff --git a/skills/REPORTE_TAREA_003.md b/skills/REPORTE_TAREA_003.md
+new file mode 100644
+index 0000000..519393d
+--- /dev/null
++++ b/skills/REPORTE_TAREA_003.md
+@@ -0,0 +1,9 @@
++# Entrega local de TAREA 003
++
++El catálogo descubre Skills locales y devuelve nombre, descripción y ruta relativa, en orden por nombre. Acepta frontmatter de dos campos con valores de texto en una línea. La nueva Skill documenta la búsqueda selectiva y la trazabilidad de sus resultados.
++
++Antes de implementar ejecuté `node brain/consultar.cjs 'Skills catálogo descubrimiento metadatos frontmatter memoria Brain consulta selectiva estados fuentes aprendizaje'`. BRA-001 (`PROPUESTA`) orientó el registro de aprendizajes para revisión. BRA-002 (`VERIFICADO`, salida del propietario en PowerShell) aportó el antecedente de búsqueda local. BKH-002 (`PROPUESTA`) contextualizó la carga selectiva de instrucciones.
++
++En Node v24.14.1, `node skills/catalogo.cjs` mostró las dos Skills. `node skills/pruebas_catalogo.cjs` registró 13 PASS, 0 FAIL y 2 omitidas por `EPERM` al crear enlaces. El rechazo de una raíz externa pasó.
++
++Propongo documentar esa limitación de Windows como evidencia de esta corrida local, sujeta a validación de CENTRAL. F1 puede revisar el diff, verificar los enlaces en un entorno permitido y decidir si incorpora el delta.
