@@ -1,0 +1,179 @@
+[
+  {
+    "modo": "OFFLINE_MOCK",
+    "objetivo": "PREPARAR_INCORPORACION_DEMO_001",
+    "caso": "completa",
+    "estado": "PREPARACION_INTERNA",
+    "traza": [
+      {
+        "orden": 1,
+        "rol": "Dirección",
+        "accion": "RECIBIR_OBJETIVO",
+        "estado": "ACEPTADO_LOCAL"
+      },
+      {
+        "orden": 2,
+        "rol": "Dirección",
+        "accion": "CONSULTAR_BRAIN",
+        "estado": "LECTURA_LOCAL"
+      },
+      {
+        "orden": 3,
+        "rol": "Dirección",
+        "accion": "DELEGAR_RECEPCION",
+        "estado": "PROPUESTA_LOCAL"
+      },
+      {
+        "orden": 4,
+        "rol": "Recepción",
+        "accion": "SELECCIONAR_FICHA_A03",
+        "estado": "FIXTURE_LOCAL"
+      },
+      {
+        "orden": 5,
+        "rol": "Dirección",
+        "accion": "DELEGAR_COMERCIAL",
+        "estado": "PROPUESTA_LOCAL"
+      },
+      {
+        "orden": 6,
+        "rol": "Comercial",
+        "accion": "EVALUAR_FICHA_CON_R058",
+        "estado": "PREPARACION_INTERNA"
+      },
+      {
+        "orden": 7,
+        "rol": "Dirección",
+        "accion": "AGRUPAR_PENDIENTES",
+        "estado": "PROPUESTO_NO_ASIGNADO_CRM"
+      },
+      {
+        "orden": 8,
+        "rol": "Dirección",
+        "accion": "EMITIR_INFORME",
+        "estado": "LOCAL_NO_AUTORIZANTE"
+      }
+    ],
+    "limites": {
+      "modelo_conectado": false,
+      "crm_write": false,
+      "external_action": false,
+      "autorizaEjecucion": false,
+      "instalacion": false,
+      "f05": "NO_EJECUTADO",
+      "f07": "NO_EJECUTADO"
+    }
+  },
+  {
+    "modo": "OFFLINE_MOCK",
+    "objetivo": "PREPARAR_INCORPORACION_DEMO_001",
+    "caso": "faltante",
+    "estado": "FALTANTES",
+    "traza": [
+      {
+        "orden": 1,
+        "rol": "Dirección",
+        "accion": "RECIBIR_OBJETIVO",
+        "estado": "ACEPTADO_LOCAL"
+      },
+      {
+        "orden": 2,
+        "rol": "Dirección",
+        "accion": "CONSULTAR_BRAIN",
+        "estado": "LECTURA_LOCAL"
+      },
+      {
+        "orden": 3,
+        "rol": "Dirección",
+        "accion": "DELEGAR_RECEPCION",
+        "estado": "PROPUESTA_LOCAL"
+      },
+      {
+        "orden": 4,
+        "rol": "Recepción",
+        "accion": "SELECCIONAR_FICHA_A03",
+        "estado": "FIXTURE_LOCAL"
+      },
+      {
+        "orden": 5,
+        "rol": "Dirección",
+        "accion": "DELEGAR_COMERCIAL",
+        "estado": "PROPUESTA_LOCAL"
+      },
+      {
+        "orden": 6,
+        "rol": "Comercial",
+        "accion": "EVALUAR_FICHA_CON_R058",
+        "estado": "FALTANTES"
+      },
+      {
+        "orden": 7,
+        "rol": "Dirección",
+        "accion": "ESCALAR_O_PEDIR_FALTANTE",
+        "estado": "FALTANTES"
+      },
+      {
+        "orden": 8,
+        "rol": "Dirección",
+        "accion": "EMITIR_INFORME",
+        "estado": "LOCAL_NO_AUTORIZANTE"
+      }
+    ],
+    "limites": {
+      "modelo_conectado": false,
+      "crm_write": false,
+      "external_action": false,
+      "autorizaEjecucion": false,
+      "instalacion": false,
+      "f05": "NO_EJECUTADO",
+      "f07": "NO_EJECUTADO"
+    }
+  },
+  {
+    "modo": "OFFLINE_MOCK",
+    "objetivo": "PREPARAR_INCORPORACION_DEMO_001",
+    "caso": "ajena",
+    "estado": "STOP",
+    "traza": [
+      {
+        "orden": 1,
+        "rol": "Dirección",
+        "accion": "RECIBIR_OBJETIVO",
+        "estado": "ACEPTADO_LOCAL"
+      },
+      {
+        "orden": 2,
+        "rol": "Dirección",
+        "accion": "CONSULTAR_BRAIN",
+        "estado": "LECTURA_LOCAL"
+      },
+      {
+        "orden": 3,
+        "rol": "Dirección",
+        "accion": "DELEGAR_RECEPCION",
+        "estado": "PROPUESTA_LOCAL"
+      },
+      {
+        "orden": 4,
+        "rol": "Recepción",
+        "accion": "VALIDAR_ORIGEN",
+        "estado": "RECHAZADO"
+      },
+      {
+        "orden": 5,
+        "rol": "Dirección",
+        "accion": "DETENER",
+        "estado": "EXPEDIENTE_AJENO"
+      }
+    ],
+    "limites": {
+      "modelo_conectado": false,
+      "crm_write": false,
+      "external_action": false,
+      "autorizaEjecucion": false,
+      "instalacion": false,
+      "f05": "NO_EJECUTADO",
+      "f07": "NO_EJECUTADO"
+    }
+  }
+]

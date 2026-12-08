@@ -1,3 +1,10 @@
+# Prioridad vigente F1 V5 — r0.59 / primera orden coordinada
+**Única misión DEV activa: TAREA 009 — vista pasiva local de la orden del Director.** r0.57 y r0.58 conservados; Sheets e instalación aplazados. CENTRAL evalúa CRM familiar. No migración ni reprogramación núcleo.
+- F1 ejecutó composición privada r0.59 Dirección -> Recepción -> Comercial -> Dirección sobre fixture A03 001, consulta Brain PIL-001/SKL-001, llamada real local al coordinador r0.58; 8/8 pruebas nuevas PASS (Node 22.16.0), 7 pendientes en 5 grupos, 8 pasos de traza local. Caso faltante pregunta volumen, sin revisión/cambio -> HUMANO, DIFERIR y ajena STOP acotados. No asignaciones CRM, IA conectada, F05/F07, instalación ni permisos. No repetir suites cerradas.
+- Encargos C00 (competencias matriz y calidad), A03 (ficha única y entregables), F7 (correlación/escalamiento y observabilidad) disponibles en registro F1/Drive; respuesta no recibida. F4 conserva autoridad. F1 único integrador.
+- Vector sólo vista pasiva de 3 proyecciones sintéticas minimizadas de r0.59, no base privada, no red/push, no contrato de eventos nuevo. 004 diferida. $0. Puertas A/B/C no autorizadas; N01 original/API pendientes; R4-B/I08-C bloqueados; Finca congelada. main/Brain/núcleo intactos.
+---
+## Historial conservado (no usar para seleccionar tarea activa)
 # Prioridad vigente F1 V5 — r0.58 / pausa infraestructura
 **Ninguna misión DEV activa. Sheets Autarka e instalación APLAZADOS por propietario (08/12/2026).** CENTRAL evalúa CRM en infraestructura familiar; sin acceso, identificación, autorización, migración ni reprogramación núcleo. Conservar r0.57 como respaldo intacto, NO INSTALAR.
 - F1 auditó fuentes exactas r0.57: Brain, catálogo DEV, plantilla y traspaso A03 independientes de Sheets; F6 cálculo sobre datos y store parcial, F3/F7 reglas y mapeo reutilizables con contexto acoplado. Captura/bitácora, identidad, locks, persistencia y UI GAS requieren equivalencia; no presumir adaptador trivial.
