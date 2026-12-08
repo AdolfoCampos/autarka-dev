@@ -188,6 +188,20 @@
       ],
       "texto": "El propietario pidió recordar el momento del 07/12/2026 cuando comprendió que tres resultados no significan tres recuerdos almacenados: el buscador selecciona contexto relevante. Al implementar recuperación avanzada, recordar este ejemplo y evaluar límite configurable, relevancia y presupuesto de contexto; explicar qué, para qué y cómo. No es una tarea programada ni autorización de integración.",
       "fuente": "Conversación CENTRAL con el propietario, 07/12/2026"
+    },
+    {
+      "id": "SKL-001",
+      "estado": "VERIFICADO",
+      "tema": "Catálogo de Skills y consulta previa",
+      "etiquetas": [
+        "skills",
+        "catalogo",
+        "dev",
+        "memoria",
+        "pruebas"
+      ],
+      "texto": "DEV-01 entregó TAREA 003 en commit 82ce67b: consulta Brain antes de programar reportada, dos Skills locales descubiertas por metadatos, 13 PASS y dos omitidas EPERM en Windows. CENTRAL cotejó 4/4 blobs de código y Skills y ejecutó la suite exacta en Linux Node 22.16.0: 15 PASS, 0 FAIL, 0 omitidas. No acredita junctions Windows ni aislamiento frente a cambios concurrentes. F1 revisa incorporación; main y núcleo intactos.",
+      "fuente": "GitHub 82ce67baf551fe70487d4e39f926ce3f4a409341; prueba offline CENTRAL, 07/12/2026"
     }
   ]
 }
