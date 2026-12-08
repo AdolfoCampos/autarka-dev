@@ -1,4 +1,14 @@
 # Prioridad vigente F1 — DEC-AUTARKA-MATRIZ-PILOTO-20261207
+**Ninguna tarea DEV activa.** F1 prepara candidato único de instalación LAB y puertas F4; no instalar ni abrir otra misión hasta mandato explícito F1. Prevalece sobre todos los estados históricos.
+- TAREA 005: INTEGRADA / PROBADA OFFLINE, 14/14 PASS.
+- TAREA 006: INTEGRADA / PROBADA OFFLINE, 12/12 PASS.
+- TAREA 007: INTEGRADA / PROBADA OFFLINE, 13/13 PASS (10 DEV reproducidas + 3 F1), Node 22.16.0. Ensayo EXP_DEMO_001 ACEPTADO_SIMULADO, 5 comprobaciones F05 descriptivas, hija PENDIENTE, 7 faltantes; F07 NO_EJECUTADO. No equivale a F05 completo de A03, instalación/aceptación real, aislamiento persistente, IA o CRM operativo. Evidencia privada F1. No repetir 005/006/007.
+- TAREA 004 DIFERIDA; no repetir ni mezclar. Núcleo único, C00 Mafer r03; F1 integra, CENTRAL maestros y memoria, F4 permisos. No duplicar CRM/cotizador, no modificar esquema compartido. R3/R4-A cerrados. Fixture 230 solo regresión histórica.
+- Próximo hito F1: componer candidato LAB con infraestructura explícita, preservar núcleo y evaluar proveedor/CRM/WhatsApp por alcance, coste y seguridad; puertas agrupadas de F1_PUERTAS_PILOTO.md. N01 paquete original/API pendiente; no reemplazar automáticamente. No hay autorización de instalación ni operación real. Finca congelada. $0 incremental.
+- DEV local sin red, Drive, API, WhatsApp, datos reales, push, instalaciones, gastos o permisos. No elegir tareas de los históricos.
+---
+## Historial conservado (no usar para seleccionar tarea activa)
+# Prioridad vigente F1 — DEC-AUTARKA-MATRIZ-PILOTO-20261207
 **Única tarea activa: TAREA_007.md.** Prevalece sobre todos los estados históricos siguientes.
 - TAREA 005: INTEGRADA / PROBADA OFFLINE, 14/14 PASS, NO INSTALAR.
 - TAREA 006: INTEGRADA / PROBADA OFFLINE, NO INSTALAR. 9 DEV reproducidas + 3 F1, 12/12 finales Node 22.16.0. Traspaso F01–F04 reutiliza plantilla; EXP_DEMO_001 CANDIDATO_OFFLINE, hija PENDIENTE, 7 faltantes, exención $0 PROPUESTA. Revisor simulado coincide con aprobador declarado; Mafer solo se referencia para fixture 001, no para otras hijas. Huella de ficha no persistente ni autenticada. No repetir suites 005/006.

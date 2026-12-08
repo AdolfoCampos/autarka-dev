@@ -1,3 +1,8 @@
+# Cierre F1 — TAREA 007 integrada / probada offline, NO INSTALAR
+13/13 PASS finales; 10 DEV reproducidas + 3 F1 nuevas. Ver integracion/piloto/LEEME_F1.md. No repetir suite. Ninguna nueva tarea DEV activa; F1 prepara el candidato único y puertas LAB con CENTRAL/F4. No se autoriza instalación.
+
+---
+## Encargo histórico
 # TAREA 007 — Ensayo integral de incorporación local (ACTIVA)
 
 Responsable DEV-01 bajo F1; F1 revisó e integró 005 y 006; activa esta misión. Node estándar, datos sintéticos, sin red, proveedor real, CRM, WhatsApp, instalación, push o permisos. Consultar Brain y Skills. No acceder a bases comerciales privadas; F1 integra su puente y Mafer r03 fuera del alcance DEV.

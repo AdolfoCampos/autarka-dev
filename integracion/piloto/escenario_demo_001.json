@@ -1,0 +1,10 @@
+{
+  "origen": "FIXTURE_LOCAL",
+  "aceptacionSimulada": {
+    "modo": "SIMULADA",
+    "decision": "ACEPTAR",
+    "expedienteId": "EXP_DEMO_001",
+    "huellaCandidato": "7253f480717263aa522a14aa227938f36e8df3469313364bc6c7e841e36b2160",
+    "aceptanteId": "PERSONA_DEMO_001_REVISOR"
+  }
+}
