@@ -1,0 +1,7 @@
+# TAREA 004 — Panel técnico pasivo del recorrido
+
+Responsable DEV-01. Integrador F1. Candidato local, Node estándar, OFFLINE_MOCK. Aplicar AGENTS.md; consultar Brain y elegir Skills pertinentes. No editar memoria, AGENTS, núcleo, rama main ni instalar/push.
+
+Construir una proyección de estado de oficina (texto/JSON, sin 3D ni servidor) a partir de eventos validados. Reutilizar `integracion/eventos.cjs` y el lector, sin crear otro observador. Proponer en `integracion/proyeccion_panel.cjs` una función pura que transforme una corrida válida en estados de recorrido/proveedor PLAN/CIERRE y duración observada; distinguir OFFLINE_MOCK y ausencia de actividad real. Añadir una vista de interrupción separada para el prefijo exacto observado con ERROR, sin producir PASS, inventar acciones ni reintentar. No cambiar el contrato compartido ni convertir eventos en autoridad. No mostrar payload, textos internos, IDs privados ni datos comerciales. Sin cargar base F1 privada.
+
+Criterios: (1) fixture de seis eventos válido -> recorrido completado MOCK y dos etapas respondidas; (2) error PLAN -> recorrido ERROR, CIERRE no iniciado; (3) prefijo truncado o fuera de orden -> rechazo; (4) error CIERRE después de PLAN válido -> ERROR, no PASS; (5) ningún evento o texto no permitido se interpreta como pensamiento/acción comercial; (6) cero red/escrituras negocio. Pruebas nuevas focalizadas, no repetir TAREA 001/003 ni R3/R4-A. Entregar diff, casos PASS/FAIL y ejemplo de salida. F1 revisará el delta antes de incorporar. No abrir TAREA 005 hasta encargo F1.

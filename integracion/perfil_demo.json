@@ -1,0 +1,5 @@
+{
+  "modo": "OFFLINE_MOCK",
+  "consulta": "mafer n01 integracion eventos skills",
+  "skills": ["consulta-memoria", "entrega-segura"]
+}

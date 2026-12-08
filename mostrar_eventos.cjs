@@ -3,11 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const estadosPorTipo = new Map([
-  ['RECORRIDO', ['INICIO', 'COMPLETADO', 'ERROR']],
-  ['PROVEEDOR_PLAN', ['INICIO', 'RESPUESTA', 'ERROR']],
-  ['PROVEEDOR_CIERRE', ['INICIO', 'RESPUESTA', 'ERROR']],
-]);
+const {validarEventos}=require('./integracion/eventos.cjs');
 
 function tieneClavesExactas(objeto, claves) {
   return objeto !== null && typeof objeto === 'object' && !Array.isArray(objeto)
@@ -50,7 +46,7 @@ function formatear(registro) {
     'escrituras_propiedades_postfixture', 'modelo_conectado', 'autoriza_ejecucion',
     'cotejo_mock', 'eventos',
   ]) || registro.estado !== 'PASS_OFFLINE_MOCK'
-    || !Number.isSafeInteger(registro.llamadas_mock) || registro.llamadas_mock < 0
+    || registro.llamadas_mock !== 2
     || registro.llamadas_api_reales !== 0 || registro.escrituras_celdas_postfixture !== 0
     || registro.escrituras_propiedades_postfixture !== 0 || registro.modelo_conectado !== false
     || registro.autoriza_ejecucion !== false || registro.cotejo_mock !== 'R4A_COTEJO_PASS'
@@ -58,17 +54,8 @@ function formatear(registro) {
     throw new Error();
   }
 
-  let anterior = 0;
-  const lineas = registro.eventos.map((evento, indice) => {
-    if (!tieneClavesExactas(evento, ['seq', 'tipo', 'estado', 'origen', 'ms'])
-      || evento.seq !== indice + 1 || evento.origen !== 'OFFLINE_MOCK'
-      || !estadosPorTipo.get(evento.tipo)?.includes(evento.estado)
-      || !Number.isSafeInteger(evento.ms) || evento.ms < anterior) {
-      throw new Error();
-    }
-    anterior = evento.ms;
-    return `+${evento.ms} ms | ${evento.tipo} | ${evento.estado} | OFFLINE_MOCK`;
-  });
+  const lineas = validarEventos(registro.eventos).map(evento =>
+    `+${evento.ms} ms | ${evento.tipo} | ${evento.estado} | OFFLINE_MOCK`);
   lineas.push(`Estado: ${registro.estado} | Llamadas API reales: ${registro.llamadas_api_reales}`);
   return lineas.join('\n');
 }
