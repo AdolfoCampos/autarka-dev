@@ -1,3 +1,15 @@
+# Prioridad vigente F1 — DEC-AUTARKA-MATRIZ-PILOTO-20261207
+**Única tarea activa: TAREA_005.md.** Prevalece sobre todos los estados históricos siguientes. CENTRAL ratificó terminar la matriz mínima Autarka y configurar una oficina hija MiAnuario como piloto 001, sin iniciar operación real.
+- TAREA 004: DIFERIDA; no hay entrega visible en el commit 29ad43d. Si ya existe trabajo local, preservar el diff y comunicarlo a F1; no descartarlo, no repetirlo ni mezclarlo con 005. No se acredita PASS de 004. El observador/lector integrados r0.51 permanecen disponibles para evidencia técnica.
+- TAREA 005: ACTIVA (plantilla de matriz e hija, configuración descriptiva y validación offline).
+- TAREA 006: EN COLA, handoff de incorporación A03; TAREA 007: EN COLA, composición local extremo a extremo. No abrirlas hasta revisión y mandato F1. El archivo F1_PUERTAS_PILOTO.md describe límites de integración y futuras autorizaciones; no concede autoridad.
+- Reutilizar núcleo único, Mafer r03, Brain y catálogo. El fixture de 230 anuarios queda exclusivamente como referencia de regresión de cálculo, no como objetivo de producto. No repetir R3/R4-A ni suites cerradas.
+- DEV solo trabaja localmente con datos sintéticos, sin red, paquetes nuevos, push, cambios de memoria, núcleo privado ni permisos. No inventar aprobaciones, accesos, precios o resultados. Matriz y oficina hija no están instaladas; no hay API, WhatsApp, nuevo CRM ni piloto real autorizados. F1 integra; CENTRAL custodia maestros y memoria. Presupuesto $0.
+
+---
+
+## Historial conservado (no usar para seleccionar la tarea activa)
+
 # Contexto mínimo de desarrollo — 07/12/2026
 - Producto: Oficina Virtual IA de Autarka, con Recepción, Dirección y Comercial; perfiles y competencias reutilizables. Un núcleo, F1 integra, C00 conserva Skills, F4 permisos, F7 coordinación, F8 interfaz. Separar motor de apariencia.
 - R3 y R4-A cerrados en LAB. F1 r0.50 preintegración offline parcial, proveedor MOCK_LOCAL; falta ZIP original N01 y validación de acceso NVIDIA. No hay autorización para datos reales, escritura, despliegue, contacto ni API real.

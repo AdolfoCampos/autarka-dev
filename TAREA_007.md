@@ -1,0 +1,9 @@
+# TAREA 007 — Ensayo integral de incorporación local (EN COLA, NO EJECUTAR)
+
+Responsable DEV-01 bajo F1; después de revisar 005 y 006. Node estándar, datos sintéticos, sin red, proveedor real, CRM, WhatsApp, instalación, push o permisos. Consultar Brain y Skills. No acceder a bases comerciales privadas; F1 integra su puente y Mafer r03 fuera del alcance DEV.
+
+Componer el camino entrada local ficticia → Recepción → Comercial (entrevista/propuesta con faltantes) → revisión informativa → Dirección (derivación a implementación) → plantilla matriz/hija → preparación de prueba F05 → guía y aceptación simulada F06. Reusar módulos 005/006 y observador/lector existentes para la evidencia que ya soportan; no ampliar el esquema compartido de eventos ni simular telemetría de una operación no ejecutada. Si se requiere un contrato nuevo, elevar a F1. No reprogramar cálculo ni seguimiento.
+
+Separar estados de preparación, instalación simulada y aceptación simulada de la instalación real. Cero credenciales, URLs de acceso inventadas, pagos, facturas, escrituras o contactos. No afirmar primera victoria real; F07 queda pendiente de caso autorizado y aceptado. Registrar tiempo local observado, intervención humana simulada etiquetada como tal, coste incremental $0 y faltantes; N/D si no medido. F1 acoplará al núcleo preservado y hará pruebas nuevas de frontera, conservando 230 anuarios sólo como referencia de regresión. La aceptación final y permisos son externos al mock.
+
+Pruebas nuevas: recorrido ficticio matriz/hija, identidad/aislamiento cruzado, fallo de configuración o prueba crítica, no aceptación, interrupción ambigua sin retry, ausencia de evidencias y prohibición de activar. Salida reproducible con referencia única, estados, bloqueos y límites. No ejecutar suites históricas ni duplicar F05; reportar criterios NO EJECUTADO en instancia real. F1 decide incorporación.
