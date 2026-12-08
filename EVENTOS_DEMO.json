@@ -1,0 +1,54 @@
+{
+  "estado": "PASS_OFFLINE_MOCK",
+  "llamadas_mock": 2,
+  "llamadas_api_reales": 0,
+  "escrituras_celdas_postfixture": 0,
+  "escrituras_propiedades_postfixture": 0,
+  "modelo_conectado": false,
+  "autoriza_ejecucion": false,
+  "cotejo_mock": "R4A_COTEJO_PASS",
+  "eventos": [
+    {
+      "seq": 1,
+      "tipo": "RECORRIDO",
+      "estado": "INICIO",
+      "origen": "OFFLINE_MOCK",
+      "ms": 0
+    },
+    {
+      "seq": 2,
+      "tipo": "PROVEEDOR_PLAN",
+      "estado": "INICIO",
+      "origen": "OFFLINE_MOCK",
+      "ms": 891
+    },
+    {
+      "seq": 3,
+      "tipo": "PROVEEDOR_PLAN",
+      "estado": "RESPUESTA",
+      "origen": "OFFLINE_MOCK",
+      "ms": 891
+    },
+    {
+      "seq": 4,
+      "tipo": "PROVEEDOR_CIERRE",
+      "estado": "INICIO",
+      "origen": "OFFLINE_MOCK",
+      "ms": 957
+    },
+    {
+      "seq": 5,
+      "tipo": "PROVEEDOR_CIERRE",
+      "estado": "RESPUESTA",
+      "origen": "OFFLINE_MOCK",
+      "ms": 957
+    },
+    {
+      "seq": 6,
+      "tipo": "RECORRIDO",
+      "estado": "COMPLETADO",
+      "origen": "OFFLINE_MOCK",
+      "ms": 957
+    }
+  ]
+}

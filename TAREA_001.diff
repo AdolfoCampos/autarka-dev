@@ -1,0 +1,169 @@
+diff --git a/mostrar_eventos.cjs b/mostrar_eventos.cjs
+new file mode 100644
+index 0000000..29724cd
+--- /dev/null
++++ b/mostrar_eventos.cjs
+@@ -0,0 +1,82 @@
++'use strict';
++
++const fs = require('node:fs');
++const path = require('node:path');
++
++const estadosPorTipo = new Map([
++  ['RECORRIDO', ['INICIO', 'COMPLETADO', 'ERROR']],
++  ['PROVEEDOR_PLAN', ['INICIO', 'RESPUESTA', 'ERROR']],
++  ['PROVEEDOR_CIERRE', ['INICIO', 'RESPUESTA', 'ERROR']],
++]);
++
++function tieneClavesExactas(objeto, claves) {
++  return objeto !== null && typeof objeto === 'object' && !Array.isArray(objeto)
++    && Object.keys(objeto).length === claves.length
++    && claves.every((clave) => Object.hasOwn(objeto, clave));
++}
++
++function dentroDe(raiz, archivo) {
++  const relativo = path.relative(raiz, archivo);
++  return relativo !== '' && relativo !== '..' && !relativo.startsWith('..' + path.sep)
++    && !path.isAbsolute(relativo) && !relativo.includes(':');
++}
++
++function leerEntrada(nombre) {
++  const ruta = path.resolve(__dirname, nombre);
++  if (!dentroDe(__dirname, ruta) || path.extname(ruta) !== '.json') {
++    throw new Error();
++  }
++
++  let componente = __dirname;
++  for (const segmento of path.relative(__dirname, ruta).split(path.sep)) {
++    componente = path.join(componente, segmento);
++    if (fs.lstatSync(componente).isSymbolicLink()) throw new Error();
++  }
++
++  const raiz = fs.realpathSync.native(__dirname);
++  const archivo = fs.realpathSync.native(ruta);
++  if (!dentroDe(raiz, archivo) || path.extname(archivo) !== '.json'
++    || !fs.statSync(archivo).isFile()) {
++    throw new Error();
++  }
++
++  const contenido = new TextDecoder('utf-8', { fatal: true }).decode(fs.readFileSync(archivo));
++  return JSON.parse(contenido);
++}
++
++function formatear(registro) {
++  if (!tieneClavesExactas(registro, [
++    'estado', 'llamadas_mock', 'llamadas_api_reales', 'escrituras_celdas_postfixture',
++    'escrituras_propiedades_postfixture', 'modelo_conectado', 'autoriza_ejecucion',
++    'cotejo_mock', 'eventos',
++  ]) || registro.estado !== 'PASS_OFFLINE_MOCK'
++    || !Number.isSafeInteger(registro.llamadas_mock) || registro.llamadas_mock < 0
++    || registro.llamadas_api_reales !== 0 || registro.escrituras_celdas_postfixture !== 0
++    || registro.escrituras_propiedades_postfixture !== 0 || registro.modelo_conectado !== false
++    || registro.autoriza_ejecucion !== false || registro.cotejo_mock !== 'R4A_COTEJO_PASS'
++    || !Array.isArray(registro.eventos) || registro.eventos.length === 0) {
++    throw new Error();
++  }
++
++  let anterior = 0;
++  const lineas = registro.eventos.map((evento, indice) => {
++    if (!tieneClavesExactas(evento, ['seq', 'tipo', 'estado', 'origen', 'ms'])
++      || evento.seq !== indice + 1 || evento.origen !== 'OFFLINE_MOCK'
++      || !estadosPorTipo.get(evento.tipo)?.includes(evento.estado)
++      || !Number.isSafeInteger(evento.ms) || evento.ms < anterior) {
++      throw new Error();
++    }
++    anterior = evento.ms;
++    return `+${evento.ms} ms | ${evento.tipo} | ${evento.estado} | OFFLINE_MOCK`;
++  });
++  lineas.push(`Estado: ${registro.estado} | Llamadas API reales: ${registro.llamadas_api_reales}`);
++  return lineas.join('\n');
++}
++
++try {
++  if (process.argv.length > 3) throw new Error();
++  console.log(formatear(leerEntrada(process.argv[2] ?? 'EVENTOS_DEMO.json')));
++} catch {
++  console.error('Entrada de eventos rechazada.');
++  process.exitCode = 1;
++}
+diff --git a/pruebas_mostrar_eventos.cjs b/pruebas_mostrar_eventos.cjs
+new file mode 100644
+index 0000000..571cff9
+--- /dev/null
++++ b/pruebas_mostrar_eventos.cjs
+@@ -0,0 +1,75 @@
++'use strict';
++
++const assert = require('node:assert/strict');
++const { spawnSync } = require('node:child_process');
++const fs = require('node:fs');
++const path = require('node:path');
++const { test } = require('node:test');
++
++const demo = path.join(__dirname, 'EVENTOS_DEMO.json');
++
++function ejecutar(...args) {
++  const resultado = spawnSync(process.execPath, [path.join(__dirname, 'mostrar_eventos.cjs'), ...args], {
++    cwd: __dirname,
++    encoding: 'utf8',
++  });
++  assert.ifError(resultado.error);
++  return resultado;
++}
++
++function rechaza(...args) {
++  const { status, stdout, stderr } = ejecutar(...args);
++  assert.equal(status, 1);
++  assert.equal(stdout, '');
++  assert.equal(stderr.trim(), 'Entrada de eventos rechazada.');
++}
++
++function pruebaRechazo(nombre, modificar, serializar = JSON.stringify) {
++  test(nombre, () => {
++    const registro = JSON.parse(fs.readFileSync(demo, 'utf8'));
++    modificar(registro);
++    const directorio = fs.mkdtempSync(path.join(__dirname, 'prueba-eventos-'));
++    const archivo = path.join(directorio, 'entrada.json');
++    try {
++      fs.writeFileSync(archivo, serializar(registro), { flag: 'wx' });
++      rechaza(path.relative(__dirname, archivo));
++    } finally {
++      if (fs.existsSync(archivo)) fs.unlinkSync(archivo);
++      fs.rmdirSync(directorio);
++    }
++  });
++}
++
++test('muestra la corrida válida por defecto y por ruta explícita', () => {
++  for (const resultado of [ejecutar(), ejecutar(demo)]) {
++    assert.equal(resultado.status, 0);
++    assert.equal(resultado.stderr, '');
++    assert.deepEqual(resultado.stdout.trimEnd().split(/\r?\n/), [
++      '+0 ms | RECORRIDO | INICIO | OFFLINE_MOCK',
++      '+891 ms | PROVEEDOR_PLAN | INICIO | OFFLINE_MOCK',
++      '+891 ms | PROVEEDOR_PLAN | RESPUESTA | OFFLINE_MOCK',
++      '+957 ms | PROVEEDOR_CIERRE | INICIO | OFFLINE_MOCK',
++      '+957 ms | PROVEEDOR_CIERRE | RESPUESTA | OFFLINE_MOCK',
++      '+957 ms | RECORRIDO | COMPLETADO | OFFLINE_MOCK',
++      'Estado: PASS_OFFLINE_MOCK | Llamadas API reales: 0',
++    ]);
++  }
++});
++
++pruebaRechazo('secuencia alterada', (r) => { r.eventos[3].seq = 3; });
++pruebaRechazo('payload inyectado', (r) => { r.eventos.at(-1).payload = 'NO_MOSTRAR'; });
++pruebaRechazo('estado inválido', (r) => { r.eventos.at(-1).estado = 'NO_MOSTRAR'; });
++pruebaRechazo('tipo desconocido', (r) => { r.eventos[0].tipo = 'NO_MOSTRAR'; });
++pruebaRechazo('origen desconocido', (r) => { r.eventos[0].origen = 'NO_MOSTRAR'; });
++pruebaRechazo('tiempo decreciente', (r) => { r.eventos.at(-1).ms -= 1; });
++pruebaRechazo('clave extra en el resumen', (r) => { r.error = 'NO_MOSTRAR'; });
++pruebaRechazo('resumen con llamadas reales', (r) => { r.llamadas_api_reales = 1; });
++pruebaRechazo('JSON malformado', () => {}, () => '{ "NO_MOSTRAR": ');
++
++test('rechaza una ruta fuera de alcance', () => {
++  rechaza('../EVENTOS_DEMO.json');
++});
++
++test('rechaza una extensión no admitida', () => {
++  rechaza('AGENTS.md');
++});

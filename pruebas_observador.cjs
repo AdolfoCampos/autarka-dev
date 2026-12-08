@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict');const {observar}=require('./observador.cjs');
+const result={origen:'OFFLINE_MOCK',modelo_conectado:false,escrituras:false,autoriza_ejecucion:false,privado:'NO_COPIAR_EN_EVENTOS'};
+let calls=0;
+const proveedor={modo:'MOCK_LOCAL',complete(stage,payload){calls++;return '{"privado":"NO_COPIAR_EN_EVENTOS"}';}};
+const ejecutar=({provider})=>{provider.complete('PLAN',{secret:'NO_COPIAR_EN_EVENTOS'});provider.complete('CIERRE',{});return result};
+const r=observar({ejecutar,provider:proveedor});
+assert.equal(r.estado,'COMPLETADO_MOCK');assert.equal(calls,2);assert.deepEqual(r.eventos.map(x=>x.tipo+':'+x.estado),['RECORRIDO:INICIO','PROVEEDOR_PLAN:INICIO','PROVEEDOR_PLAN:RESPUESTA','PROVEEDOR_CIERRE:INICIO','PROVEEDOR_CIERRE:RESPUESTA','RECORRIDO:COMPLETADO']);console.log('PASS orden y ninguna llamada adicional');
+assert(!JSON.stringify(r.eventos).includes('NO_COPIAR_EN_EVENTOS'));assert(r.eventos.every(x=>Object.keys(x).sort().join(',')==='estado,ms,origen,seq,tipo'));console.log('PASS proyeccion sin payloads');
+assert.throws(()=>observar({ejecutar,provider:{...proveedor,modo:'REAL'}}),/STOP_OBSERVADOR_MODO/);console.log('PASS proveedor real rechazado');
+const error=observar({ejecutar,provider:{modo:'MOCK_LOCAL',complete(){throw Error('SECRETO')}}});assert.equal(error.estado,'ERROR_MOCK');assert.equal(error.eventos.at(-1).estado,'ERROR');assert(!JSON.stringify(error).includes('SECRETO'));console.log('PASS errores sin exponer contenido');
+const unsafe=observar({ejecutar:()=>({...result,autoriza_ejecucion:true}),provider:proveedor});assert.equal(unsafe.estado,'ERROR_MOCK');assert(!('resultado' in unsafe));console.log('PASS no acreditar autorizacion');
