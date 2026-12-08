@@ -91,6 +91,87 @@
       ],
       "texto": "Proyección técnica mínima y búsqueda léxica. Las propuestas de aprendizaje requieren revisión; no hay escritura autónoma ni sincronización automática con Drive.",
       "fuente": "Candidato incremento 03 v0.1, 07/12/2026"
+    },
+    {
+      "id": "BRA-002",
+      "estado": "VERIFICADO",
+      "tema": "Prueba local de memoria",
+      "etiquetas": [
+        "brain",
+        "node",
+        "prueba",
+        "local"
+      ],
+      "texto": "El propietario reporta sincronización de la rama candidata, 11/11 PASS en Node y recuperación correcta de F1-001 por consulta NVIDIA. Pendientes uso habitual por DEV-01, revisión F1 y conexión de memoria en tiempo real.",
+      "fuente": "Salida PowerShell del propietario, 07/12/2026, candidato 91bfa9d"
+    },
+    {
+      "id": "BKH-001",
+      "estado": "PROPUESTA",
+      "tema": "Método Bekhruz: consultar antes de actuar",
+      "etiquetas": [
+        "bekhruz",
+        "memoria",
+        "mcp",
+        "contexto"
+      ],
+      "texto": "Una fuente de memoria común, búsqueda previa a la tarea y registro posterior del aprendizaje. En Autarka, proponer cambios con evidencia para revisión CENTRAL; MCP autenticado queda como futura interfaz, sin túneles anónimos ni credenciales.",
+      "fuente": "I Gave ChatGPT, Claude and Codex One Shared Brain, 1:28–5:25; https://drive.google.com/file/d/1XOg-jj5kwaGCS-FEq8Os6no9IkgHk09Q/view"
+    },
+    {
+      "id": "BKH-002",
+      "estado": "PROPUESTA",
+      "tema": "Método Bekhruz: Skills bajo demanda",
+      "etiquetas": [
+        "bekhruz",
+        "skills",
+        "competencias",
+        "tokens"
+      ],
+      "texto": "Preferir competencias reutilizables sobre un agente por tarea. Leer nombre y descripción, abrir solo SKILL.md pertinente y recursos necesarios. Separar agentes si se requiere paralelismo o permisos distintos. Revisar código de Skills externas antes de ejecutar.",
+      "fuente": "I Fired My AI Team. One Agent With Skills Does All 6 Jobs, 2:51–7:08; https://drive.google.com/file/d/1Y0msTygMZ9_tP0ggjhVIujaOe1aS_GQ3/view"
+    },
+    {
+      "id": "BKH-003",
+      "estado": "PROPUESTA",
+      "tema": "Método Bekhruz: equipos y controles",
+      "etiquetas": [
+        "bekhruz",
+        "coordinacion",
+        "equipos",
+        "herramientas",
+        "permisos"
+      ],
+      "texto": "Mandato común, roles definidos, herramientas limitadas, scripts deterministas y revisión separada. En Autarka conservar F1 como integrador y aprobación humana para acciones sensibles. No confiar solo en instrucciones textuales.",
+      "fuente": "I Built an AI Agent Team From Scratch, 0:38–1:38; I Gave Claude Code One Rule. It Broke It, 5:28–6:32"
+    },
+    {
+      "id": "BKH-004",
+      "estado": "PROPUESTA",
+      "tema": "Método Bekhruz: oficina observable",
+      "etiquetas": [
+        "bekhruz",
+        "hooks",
+        "eventos",
+        "pixelart",
+        "interfaz"
+      ],
+      "texto": "Usar hooks y eventos reales para mostrar actividad; no representar pensamientos internos. Visualización pasiva sin llamadas adicionales al modelo; separar planes, acciones reales y simulaciones. Múltiples motores pueden compartir proyecto y visualización.",
+      "fuente": "The Claude Brain Reel Was Fake, 1:24–3:36; Claude Code + Codex Agents in One 3D Office, 0:50–1:16"
+    },
+    {
+      "id": "BKH-005",
+      "estado": "PROPUESTA",
+      "tema": "Método Bekhruz: aislamiento y evidencia",
+      "etiquetas": [
+        "bekhruz",
+        "aislamiento",
+        "pruebas",
+        "seguridad",
+        "rendimiento"
+      ],
+      "texto": "Medir cambios antes y después, verificar runtime y separar entorno de pruebas de ejecución viva. Una copia temporal puede alterar recursos compartidos si no está aislada. No repetir ni atribuir PASS sin evidencia.",
+      "fuente": "I Gave Claude Code One Rule. It Broke It, 3:47–4:10 y 5:28–6:32; https://drive.google.com/file/d/172K4NgkavgW1Zu4fR2qRf4F-ZYZiJF81/view"
     }
   ]
 }
