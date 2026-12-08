@@ -172,6 +172,22 @@
       ],
       "texto": "Medir cambios antes y después, verificar runtime y separar entorno de pruebas de ejecución viva. Una copia temporal puede alterar recursos compartidos si no está aislada. No repetir ni atribuir PASS sin evidencia.",
       "fuente": "I Gave Claude Code One Rule. It Broke It, 3:47–4:10 y 5:28–6:32; https://drive.google.com/file/d/172K4NgkavgW1Zu4fR2qRf4F-ZYZiJF81/view"
+    },
+    {
+      "id": "BRA-003",
+      "estado": "PROPUESTA",
+      "tema": "Recordatorio al diseñar recuperación avanzada",
+      "etiquetas": [
+        "memoria",
+        "recuperacion",
+        "contexto",
+        "tokens",
+        "limite",
+        "vectorial",
+        "recordatorio"
+      ],
+      "texto": "El propietario pidió recordar el momento del 07/12/2026 cuando comprendió que tres resultados no significan tres recuerdos almacenados: el buscador selecciona contexto relevante. Al implementar recuperación avanzada, recordar este ejemplo y evaluar límite configurable, relevancia y presupuesto de contexto; explicar qué, para qué y cómo. No es una tarea programada ni autorización de integración.",
+      "fuente": "Conversación CENTRAL con el propietario, 07/12/2026"
     }
   ]
 }
