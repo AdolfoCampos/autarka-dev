@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "corte": "2026-12-07",
+  "registros": [
+    {
+      "id": "ARQ-001",
+      "estado": "VIGENTE",
+      "tema": "Arquitectura",
+      "etiquetas": [
+        "nucleo",
+        "integracion",
+        "f1"
+      ],
+      "texto": "Un núcleo reutilizable. F1 es el único integrador; DEV propone cambios, no despliega ni integra por su cuenta.",
+      "fuente": "Índice CENTRAL, 05/12/2026"
+    },
+    {
+      "id": "SEG-001",
+      "estado": "VIGENTE",
+      "tema": "Seguridad",
+      "etiquetas": [
+        "permisos",
+        "seguridad",
+        "datos",
+        "crm"
+      ],
+      "texto": "Desarrollo con datos ficticios. Datos reales, CRM vivo, gastos, contacto externo, API real y despliegue requieren autorización expresa.",
+      "fuente": "Índice CENTRAL 05/12/2026; protocolo v1.3"
+    },
+    {
+      "id": "DOC-001",
+      "estado": "VIGENTE",
+      "tema": "Fuentes oficiales",
+      "etiquetas": [
+        "memoria",
+        "drive",
+        "documentos",
+        "decisiones"
+      ],
+      "texto": "Drive conserva los maestros. GitHub contiene código y una proyección técnica mínima. CENTRAL verifica vigencia y valida cambios. La memoria no concede permisos.",
+      "fuente": "Protocolo v1.3; mandato CENTRAL"
+    },
+    {
+      "id": "DEV-001",
+      "estado": "VERIFICADO",
+      "tema": "Entorno compartido",
+      "etiquetas": [
+        "github",
+        "git",
+        "dev",
+        "repositorio",
+        "commit"
+      ],
+      "texto": "Repositorio privado sincronizado: commit inicial 699877c, 11 archivos y lectura directa CENTRAL. F1 debe revisar la TAREA 001 antes de integración.",
+      "fuente": "GitHub main 699877c; comprobación CENTRAL 07/12/2026"
+    },
+    {
+      "id": "F1-001",
+      "estado": "PENDIENTE",
+      "tema": "Motor comercial",
+      "etiquetas": [
+        "nvidia",
+        "n01",
+        "mafer",
+        "proveedor",
+        "motor"
+      ],
+      "texto": "Preintegración informativa offline. Falta recuperar candidato original N01 y verificar acceso gratuito real. No instalar ni conectar proveedor.",
+      "fuente": "F1 r0.50, 06/12/2026"
+    },
+    {
+      "id": "EVT-001",
+      "estado": "VERIFICADO",
+      "tema": "Eventos",
+      "etiquetas": [
+        "eventos",
+        "observador",
+        "pixelart"
+      ],
+      "texto": "La muestra OFFLINE_MOCK tiene seis eventos sintéticos; no es telemetría real ni pensamientos internos. No repetir pruebas cerradas del núcleo.",
+      "fuente": "ESTADO.md y TAREA 001, commit 699877c"
+    },
+    {
+      "id": "BRA-001",
+      "estado": "PROPUESTA",
+      "tema": "Memoria compartida",
+      "etiquetas": [
+        "brain",
+        "memoria",
+        "busqueda"
+      ],
+      "texto": "Proyección técnica mínima y búsqueda léxica. Las propuestas de aprendizaje requieren revisión; no hay escritura autónoma ni sincronización automática con Drive.",
+      "fuente": "Candidato incremento 03 v0.1, 07/12/2026"
+    }
+  ]
+}
