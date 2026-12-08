@@ -230,6 +230,22 @@
       ],
       "texto": "F1 r0.51 reporta composición Brain, catálogo, observador y puente original: 14/14 pruebas nuevas OFFLINE_MOCK, seis eventos, cero llamadas API reales y escrituras posfixture. CENTRAL confirmó commit d94558a, no reejecutó suite. TAREA 004 activa, 005 en cola; F1 coordina. No instalar ni acreditar operación real.",
       "fuente": "F1 r0.51, 07/12/2026; https://github.com/AdolfoCampos/autarka-dev/commit/d94558ac8a0b3ebec6410ef5ff3b2c7e03e29f6f"
+    },
+    {
+      "id": "DEV-002",
+      "estado": "VIGENTE",
+      "tema": "Vector — nombre de DEV-01",
+      "etiquetas": [
+        "vector",
+        "dev-01",
+        "programador",
+        "identidad",
+        "agentes",
+        "oficina",
+        "avatar"
+      ],
+      "texto": "El propietario eligió Vector como nombre visible de DEV-01, inspirado en el personaje de Mi villano favorito. Mantener DEV-01 como identificador técnico estable; Vector es alias de presentación del mismo programador IA bajo F1, no otro agente ni modelo. Su futura personalidad y avatar son configurables, separados del rol, competencias, permisos y evidencia de actividad. No cambia tarea activa ni concede autoridad.",
+      "fuente": "Decisión del propietario en conversación CENTRAL, 07/12/2026"
     }
   ]
 }
