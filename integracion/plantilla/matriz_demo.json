@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "modo": "OFFLINE_MOCK",
+  "skills": ["consulta-memoria", "entrega-segura"],
+  "identidad": {
+    "tipo": "MATRIZ",
+    "instanciaId": "MATRIZ_DEMO",
+    "duenoId": "DUENO_DEMO_MATRIZ",
+    "idioma": "es-MX",
+    "zonaHoraria": "America/Mexico_City"
+  },
+  "competenciasTransversales": ["COMP_DEMO_COORDINACION"],
+  "puestosEspecialidad": [
+    { "rol": "Recepción", "referencias": ["ESP_DEMO_RECEPCION"] },
+    { "rol": "Dirección", "referencias": ["ESP_DEMO_DIRECCION"] },
+    { "rol": "Comercial", "referencias": ["MAFER_R03"] }
+  ],
+  "conocimiento": {
+    "datosClienteId": "DATOS_DEMO_MATRIZ",
+    "referencias": ["CON_DEMO_MATRIZ"]
+  },
+  "infraestructura": { "proveedor": "MOCK_LOCAL" },
+  "gobernanza": { "marco": "DESCRIPTIVO_OFFLINE" }
+}

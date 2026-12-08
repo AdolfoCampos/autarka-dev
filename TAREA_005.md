@@ -1,3 +1,8 @@
+# Cierre F1 — TAREA 005 integrada / probada offline, NO INSTALAR
+14/14 PASS final (10 DEV reproducidas + 4 nuevas F1). Ver integracion/plantilla/LEEME_F1.md. No repetir. TAREA 006 activa. 
+
+---
+## Encargo histórico
 # TAREA 005 — Plantilla configurable de matriz y oficina hija (ACTIVA)
 
 Responsable DEV-01; integrador F1. Mandato DEC-AUTARKA-MATRIZ-PILOTO-20261207. Node estándar, local, sin red, datos reales, instalación, push o cambios a memoria, AGENTS, main o núcleo. Consultar Brain por iniciativa propia y seleccionar Skills pertinentes. Si hay cambios locales de TAREA 004, preservarlos y reportarlos; no mezclarlos.

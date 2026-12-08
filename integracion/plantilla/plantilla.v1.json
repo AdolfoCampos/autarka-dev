@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "capas": ["identidad", "competenciasTransversales", "puestosEspecialidad", "conocimiento", "infraestructura", "gobernanza"],
+  "tipos": ["MATRIZ", "HIJA"],
+  "roles": ["Recepción", "Dirección", "Comercial"],
+  "idiomas": ["es-MX", "es-ES", "en-US"],
+  "zonasHorarias": ["America/Mexico_City", "America/Cancun", "UTC"],
+  "marcos": ["DESCRIPTIVO_OFFLINE"]
+}

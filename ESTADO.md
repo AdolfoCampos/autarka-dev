@@ -1,4 +1,12 @@
 # Prioridad vigente F1 — DEC-AUTARKA-MATRIZ-PILOTO-20261207
+**Única tarea activa: TAREA_006.md.** Prevalece sobre todos los estados históricos siguientes.
+- TAREA 005: INTEGRADA / PROBADA OFFLINE, NO INSTALAR. DEV-01 10 PASS reportados y reproducidos; F1 14/14 finales (4 nuevos), Node 22.16.0. Compilador común en integracion/plantilla/compilar.cjs, dos perfiles ficticios; ambas oficinas PENDIENTE por referencias de negocio. PREPARADO_OFFLINE solo significa configuración descriptiva, no autorización, instalación, autenticación ni completitud comercial. Evidencia original y revisión custodiadas por F1. No repetir suite 005.
+- TAREA 006: ACTIVA — traspaso A03 a la plantilla existente. TAREA 007 EN COLA; no ejecutar hasta mandato F1. TAREA 004 DIFERIDA, no repetir ni mezclar.
+- Una matriz Autarka y una oficina hija piloto, núcleo único y Mafer r03 preservados. Prohibido implementar otro CRM, cotizador, motor, contrato compartido o permiso. R3/R4-A cerrados. Fixture 230 anuarios solo referencia histórica.
+- DEV: Node estándar local, consulta Brain y Skills pertinentes, sin red/Drive/API/datos reales/push/instalaciones/permisos/gastos. F1 integra; CENTRAL custodia memoria y maestros. $0. Finca congelada. No habilitar proveedor, WhatsApp ni uso real.
+---
+## Historial conservado (no usar para seleccionar tarea activa)
+# Prioridad vigente F1 — DEC-AUTARKA-MATRIZ-PILOTO-20261207
 **Única tarea activa: TAREA_005.md.** Prevalece sobre todos los estados históricos siguientes. CENTRAL ratificó terminar la matriz mínima Autarka y configurar una oficina hija MiAnuario como piloto 001, sin iniciar operación real.
 - TAREA 004: DIFERIDA; no hay entrega visible en el commit 29ad43d. Si ya existe trabajo local, preservar el diff y comunicarlo a F1; no descartarlo, no repetirlo ni mezclarlo con 005. No se acredita PASS de 004. El observador/lector integrados r0.51 permanecen disponibles para evidencia técnica.
 - TAREA 005: ACTIVA (plantilla de matriz e hija, configuración descriptiva y validación offline).

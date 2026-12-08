@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "modo": "OFFLINE_MOCK",
+  "skills": ["entrega-segura"],
+  "identidad": {
+    "tipo": "HIJA",
+    "instanciaId": "HIJA_DEMO_001",
+    "matrizId": "MATRIZ_DEMO",
+    "duenoId": "DUENO_DEMO_HIJA_001",
+    "idioma": "es-MX",
+    "zonaHoraria": "America/Mexico_City"
+  },
+  "competenciasTransversales": ["COMP_DEMO_SEGUIMIENTO"],
+  "puestosEspecialidad": [
+    { "rol": "Recepción", "referencias": ["ESP_DEMO_ACOGIDA"] },
+    { "rol": "Dirección", "referencias": [] },
+    { "rol": "Comercial", "referencias": ["MAFER_R03"] }
+  ],
+  "conocimiento": {
+    "datosClienteId": "DATOS_DEMO_HIJA_001",
+    "referencias": ["CON_DEMO_HIJA_001"]
+  },
+  "infraestructura": { "proveedor": "MOCK_LOCAL" },
+  "gobernanza": { "marco": "DESCRIPTIVO_OFFLINE" }
+}
