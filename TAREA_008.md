@@ -1,5 +1,5 @@
 # TAREA 008 — Vector (DEV-01): frontera de identidad del puente comercial
-**ACTIVA · desarrollo local OFFLINE_MOCK · mandato F1 V5 08/12/2026 · base técnica 08c19779c052ee51f3745096cd8f01ea5c71fb1d.**
+**CERRADA · INTEGRADA Y PROBADA OFFLINE · desarrollo local OFFLINE_MOCK · mandato F1 V5 08/12/2026 · base técnica 08c19779c052ee51f3745096cd8f01ea5c71fb1d.**
 
 Vector, gracias por las entregas 005–007, integradas por F1 con 39 PASS offline. Tu siguiente misión es impedir que una oficina pueda siquiera iniciar una llamada al puente comercial de otra. Es un prerrequisito concreto de la matriz, no una nueva plataforma. F1 recuperó núcleo y componentes vigentes, 30 blobs exactos, 4/4 preflight nuevo PASS. Detectó que la matriz AUTARKA inicializa en VM, pero el puente actual es de MIANUARIO: no se lo invocó. El alcance del puente sigue fijo al recorrido R4-A/MIANUARIO, no se intenta hacerlo universal con un cambio de JSON.
 
@@ -11,3 +11,12 @@ Endurecer la composición existente `integracion/recorrido.cjs`: antes de inicia
 - Sólo `integracion/recorrido.cjs` (delta mínimo) y archivo nuevo `integracion/pruebas_frontera_perfil.cjs`; no cambiar observador/eventos, plantilla, 005–007, Brain, contratos, Mafer, núcleo ni otras fuentes. Sin acceder al ZIP privado F1, Drive, red, credenciales, dependencias nuevas, push, despliegue, CRM ni APIs. No inventar implementación de Autarka ni tocar datos reales.
 - Pruebas focalizadas con stubs sintéticos: identidad incompatible AUTARKA/MIANUARIO, alcance ausente/malformado o excepción, perfil de puente ausente/no soportado, y alcance compatible MIANUARIO que llega al puente y conserva forma de salida con mock de recorrido ya existente. Para negativos contar cero invocaciones a bridge.ejecutar y provider.complete; distinguir lectura de perfil/alcance de ejecución. Si perfil compatible no produce recorrido válido, no simular PASS del recorrido: reportar límite y prueba de paso de frontera separada.
 - No repetir suites cerradas 005–007/R3/R4-A. Entrega diff, archivos finales y evidencia nueva PASS/FAIL con Node, consulta Brain y límites; ZIP local sin push. F1 revisa antes de integrar. Si la frontera requiere modificar contrato o hay ambigüedad, STOP y explica. F1 conserva el trabajo privado de adaptación de matriz, C00 competencias y F4 revisión de permisos.
+
+
+# Cierre F1 V5 — TAREA 008 · 08/12/2026
+INTEGRADA / PROBADA OFFLINE (no instalada). Base 4f5c008a95ce662680f22c4d0d24f2594d9f5188.
+- ZIP DEV original: https://drive.google.com/file/d/1PzBhLJLey6NLBRI6up4U9i95JBVm6RA1/view SHA256 2eecf5c782aba33c2044eacebbd41692558d0e1328d1e2cb478ad603365cc24d. CRC OK. Diff aplicado a blob b0719273a932bed9ba4d69429a6956eb9fcf66aa reproduce los dos archivos exactos. Normalización LF por F1 en recorrido (sin cambio semántico).
+- Vector Node 24.14.1 7/7 reportados; F1 Node 22.16.0 7/7 reproducidos y 3/3 adicionales con puente original/núcleo VM. 0 FAIL y omitidas. Revalidado delta LF. No repetir suites históricas 005–007, R3/R4-A.
+- AUTARKA: STOP_INTEGRACION_ALCANCE_NUCLEO, 0 puente/proveedor. MIANUARIO: COMPLETADO_MOCK, 6 eventos, 2 llamadas mock, R4A_COTEJO_PASS, autorización false. Identidad del entorno alterada antes de lectura: STOP, 0 puente/proveedor. 0 escrituras de celdas/propiedades posteriores a preparación en los tres. No API ni CRM real. Verificación de perfil en momento de lectura, no garantía TOCTOU ni aislamiento persistente; conserva límites del puente.
+- Código final esperado blobs recorrido 46cfa4038251fb4749db556f5daa5e130bc72c1c; pruebas 99fa5296d549f32c594e69a728b91bce829f14a4.
+- Sin otra misión DEV. Matriz todavía sin puente comercial propio. F1 trabaja integración matriz, C00 competencias, F4 permisos, CENTRAL maestros/Brain. N01 original pendiente, destino LAB, proveedor y CRM por validar. Puertas A/B/C NO AUTORIZADAS. $0 incremental, main y Finca congeladas. No permisos ni datos reales ni instalaciones.

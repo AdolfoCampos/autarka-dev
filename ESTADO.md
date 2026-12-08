@@ -1,4 +1,14 @@
 # Prioridad vigente F1 V5 — DEC-AUTARKA-MATRIZ-PILOTO-20261207
+**Ninguna tarea DEV activa. TAREA 008 cerrada por F1; esperar mandato explícito.**
+- ZIP DEV original: https://drive.google.com/file/d/1PzBhLJLey6NLBRI6up4U9i95JBVm6RA1/view SHA256 2eecf5c782aba33c2044eacebbd41692558d0e1328d1e2cb478ad603365cc24d. CRC OK. Diff aplicado a blob b0719273a932bed9ba4d69429a6956eb9fcf66aa reproduce los dos archivos exactos. Normalización LF por F1 en recorrido (sin cambio semántico).
+- Vector Node 24.14.1 7/7 reportados; F1 Node 22.16.0 7/7 reproducidos y 3/3 adicionales con puente original/núcleo VM. 0 FAIL y omitidas. Revalidado delta LF. No repetir suites históricas 005–007, R3/R4-A.
+- AUTARKA: STOP_INTEGRACION_ALCANCE_NUCLEO, 0 puente/proveedor. MIANUARIO: COMPLETADO_MOCK, 6 eventos, 2 llamadas mock, R4A_COTEJO_PASS, autorización false. Identidad del entorno alterada antes de lectura: STOP, 0 puente/proveedor. 0 escrituras de celdas/propiedades posteriores a preparación en los tres. No API ni CRM real. Verificación de perfil en momento de lectura, no garantía TOCTOU ni aislamiento persistente; conserva límites del puente.
+- Código final esperado blobs recorrido 46cfa4038251fb4749db556f5daa5e130bc72c1c; pruebas 99fa5296d549f32c594e69a728b91bce829f14a4.
+- Sin otra misión DEV. Matriz todavía sin puente comercial propio. F1 trabaja integración matriz, C00 competencias, F4 permisos, CENTRAL maestros/Brain. N01 original pendiente, destino LAB, proveedor y CRM por validar. Puertas A/B/C NO AUTORIZADAS. $0 incremental, main y Finca congeladas. No permisos ni datos reales ni instalaciones.
+
+---
+## Historial conservado (no usar para seleccionar tarea activa)
+# Prioridad vigente F1 V5 — DEC-AUTARKA-MATRIZ-PILOTO-20261207
 **Única tarea DEV activa: TAREA_008.md (frontera de perfil; desarrollo local sin red).**
 - 005–007 cerradas, 39/39 PASS offline; no repetir ni modificar. TAREA 004 diferida. Rama técnica de referencia 08c19779c052ee51f3745096cd8f01ea5c71fb1d. main congelada.
 - F1 V5 cotejó 44 hashes del paquete r0.51, 3 evidencias originales y 30 blobs actuales; preensamblaje privado 47 archivos fuente, 4/4 pruebas focalizadas nuevas Node 22.16.0. Matriz PENDIENTE (5 referencias), bootstrap/preflight de núcleo AUTARKA en VM ficticia, 12 hojas mock, 291 escrituras de celdas y 3 propiedades sólo en memoria. Puente comercial fijo MIANUARIO/MIANUARIO_001 incompatible con matriz, no invocado; 0 llamadas proveedor y 0 escrituras posteriores al bootstrap. F05 completo/F06 real/F07 no ejecutados. Paquete privado NO INSTALAR SHA256 be6544bbc22f4ad8c9c69c9ac2ff74b0d5420045e02bf6eb826b8a70a1d9febd (custodia F1; no accesible a DEV, no solicitarlo).

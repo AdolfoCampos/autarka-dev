@@ -13,10 +13,27 @@ function contexto({consulta,skills}){
   need(elegidas.every(Boolean),'SKILL_NO_LOCALIZADA');
   return {consulta,corte:data.corte,memoria:hallazgos.map(({id,estado,tema,fuente})=>({id,estado,tema,fuente})),skills:elegidas,autoriza_ejecucion:false};
 }
+function leerIdentidad(leer,campo,codigo){
+  let datos, perfil;
+  try {
+    datos=leer();
+    if(datos&&typeof datos==='object'&&!Array.isArray(datos)){
+      perfil=Object.getOwnPropertyDescriptor(datos,campo)?.value;
+    }
+  } catch {
+    need(false,codigo);
+  }
+  need(typeof perfil==='string'&&/^[A-Z][A-Z0-9_]*$/.test(perfil)&&perfil===perfil.trim(),codigo);
+  return {datos,perfil};
+}
 function ejecutarIntegrado({bridge,kernel,ui,provider,consulta,skills}){
   need(provider?.modo==='MOCK_LOCAL'&&typeof provider.complete==='function','PROVEEDOR');
-  need(typeof bridge?.perfil==='function'&&typeof bridge.ejecutar==='function','PUENTE');
-  const ctx=contexto({consulta,skills}), cfg=bridge.perfil();
+  need(typeof bridge?.ejecutar==='function','PUENTE');
+  const ctx=contexto({consulta,skills});
+  const {datos:cfg,perfil:perfilPuente}=leerIdentidad(()=>bridge.perfil(),'perfil_nucleo','PERFIL_PUENTE');
+  need(perfilPuente==='MIANUARIO','PERFIL_PUENTE_NO_SOPORTADO');
+  const {perfil:perfilNucleo}=leerIdentidad(()=>kernel.r4a_scope_(),'perfil','ALCANCE_NUCLEO');
+  need(perfilNucleo===perfilPuente,'PERFIL_INCOMPATIBLE');
   // Contexto DEV nunca se mezcla con el payload comercial. El puente original controla permisos.
   const o=observar({ejecutar:bridge.ejecutar,provider,kernel,ui,cfg});
   if(o.estado!=='COMPLETADO_MOCK')return {estado:'ERROR_MOCK',contexto:ctx,eventos:o.eventos};
