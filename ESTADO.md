@@ -1,3 +1,11 @@
+# Prioridad vigente F1 V5 — DEC-AUTARKA-MATRIZ-PILOTO-20261207
+**Única tarea DEV activa: TAREA_008.md (frontera de perfil; desarrollo local sin red).**
+- 005–007 cerradas, 39/39 PASS offline; no repetir ni modificar. TAREA 004 diferida. Rama técnica de referencia 08c19779c052ee51f3745096cd8f01ea5c71fb1d. main congelada.
+- F1 V5 cotejó 44 hashes del paquete r0.51, 3 evidencias originales y 30 blobs actuales; preensamblaje privado 47 archivos fuente, 4/4 pruebas focalizadas nuevas Node 22.16.0. Matriz PENDIENTE (5 referencias), bootstrap/preflight de núcleo AUTARKA en VM ficticia, 12 hojas mock, 291 escrituras de celdas y 3 propiedades sólo en memoria. Puente comercial fijo MIANUARIO/MIANUARIO_001 incompatible con matriz, no invocado; 0 llamadas proveedor y 0 escrituras posteriores al bootstrap. F05 completo/F06 real/F07 no ejecutados. Paquete privado NO INSTALAR SHA256 be6544bbc22f4ad8c9c69c9ac2ff74b0d5420045e02bf6eb826b8a70a1d9febd (custodia F1; no accesible a DEV, no solicitarlo).
+- TAREA 008 protege la frontera antes de llamar puente/proveedor, no adapta el puente ni libera matriz. F1 conserva integración de matriz, C00 competencias, F4 permisos, CENTRAL maestros. N01 original no localizado en búsqueda nueva; destino LAB y proveedor/CRM por validar. No cambiar núcleo ni contrato compartido. F1_PUERTAS_PILOTO.md A/B/C siguen NO AUTORIZADAS. Finca congelada, $0 incremental, sin datos reales, conexiones externas ni instalación.
+- Vector trabaja en repo local únicamente; sin push, red, Drive, datos reales, instalaciones ni gastos. Esperar revisión F1 del delta; no abrir otra misión.
+---
+## Historial conservado (no usar para seleccionar tarea activa)
 # Prioridad vigente F1 — DEC-AUTARKA-MATRIZ-PILOTO-20261207
 **Ninguna tarea DEV activa.** F1 prepara candidato único de instalación LAB y puertas F4; no instalar ni abrir otra misión hasta mandato explícito F1. Prevalece sobre todos los estados históricos.
 - TAREA 005: INTEGRADA / PROBADA OFFLINE, 14/14 PASS.
