@@ -1,3 +1,7 @@
+# F1 V5 — montaje permanente prioritario
+**PAUSADA — DEC-AUTARKA-FOCO-FUNCIONAL-20261210.** Conservar íntegros código local, pruebas, ZIP, insumos y Skill candidata; no eliminar, integrar, sincronizar, hacer push ni continuar. Vector en pausa. F1 único frente principal: montaje permanente; después Brain/MCP. No reactivar sin mandato CENTRAL.
+
+## Historial conservado (sin misión DEV activa)
 # Prioridad vigente F1 V5 — montaje de la primera Oficina Virtual local
 **Única misión DEV activa: TAREA 010 — Autarka Radar (auxiliar, sólo lectura).**
 - F1 preserva r0.69.1 PASS funcional humano ratificado por CENTRAL/propietario; r0.70 como incremento independiente aplazado; montaje local prioritario. Radar no es dependencia del montaje. Sin compartir candidatos privados F1 ni modificar núcleo, main, Brain, catálogo o maestros.

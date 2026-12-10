@@ -1,3 +1,5 @@
+**PAUSADA — DEC-AUTARKA-FOCO-FUNCIONAL-20261210.** Conservar íntegros código local, pruebas, ZIP, insumos y Skill candidata; no eliminar, integrar, sincronizar, hacer push ni continuar. Vector en pausa. F1 único frente principal: montaje permanente; después Brain/MCP. No reactivar sin mandato CENTRAL.
+
 # TAREA 010 — Autarka Radar (misión auxiliar de supervisión)
 Responsable Vector / DEV-01. F1 integra y libera. Mandato CENTRAL transmitido por propietario: Autarka Radar de sólo lectura, paralelo e independiente del montaje de la oficina local; nunca bloquear F1. T009 cerrada, T004 diferida.
 ## Base y entradas
