@@ -1,3 +1,10 @@
+# Prioridad vigente F1 V5 — montaje de la primera Oficina Virtual local
+**Única misión DEV activa: TAREA 010 — Autarka Radar (auxiliar, sólo lectura).**
+- F1 preserva r0.69.1 PASS funcional humano ratificado por CENTRAL/propietario; r0.70 como incremento independiente aplazado; montaje local prioritario. Radar no es dependencia del montaje. Sin compartir candidatos privados F1 ni modificar núcleo, main, Brain, catálogo o maestros.
+- Vector consulta TAREA_010.md y AGENTS.md; sólo nuevos archivos bajo herramientas/radar/, fuentes locales autorizadas, sin red, instalaciones, API de modelos, CRM, escrituras a maestros, permisos nuevos o push. Skill candidata no incorporada. F1 libera después de revisar.
+- T009 cerrada, T004 diferida. Maestros leídos por F1 aún muestran corte previo a ratificación; no inventar estados nuevos ni porcentajes. Propietario aporta HTML CENTRAL original y dos referencias visuales locales; faltantes explícitos. $0.
+---
+## Historial conservado (no usar para seleccionar tarea activa)
 # Prioridad vigente F1 V5 — r0.60 / integración de primera orden coordinada
 **TAREA 009 cerrada por F1. Ninguna misión DEV activa.** Sin instalación, migración ni creación Sheets; evaluación CRM familiar CENTRAL pendiente.
 - T009: 10/10 PASS reproducidos por F1 Node 22.16.0, tres blobs exactos normalizados CRLF->LF, fixture r0.59 intacto. CLI muestra proyecciones históricas; no telemetría ni piloto real. Evidencia privada Drive https://drive.google.com/file/d/1J8nedrojlPOhDukO-bNmfY-wPzfCkswG/view.
